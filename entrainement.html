@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6A Anglais – Entraînements Chapter 3</title>
+<style>
+  :root{--bg:#fbf6ee;--ink:#1f2a44;--muted:#64748b;--card:#fff;--c:#d97706;--ok:#15803d;--okbg:#dcfce7;--ko:#dc2626;--kobg:#fee2e2;--yellow:#fde68a;--purple:#7c3aed}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",Arial,sans-serif;font-size:clamp(16px,2.4vw,22px)}
+  header{background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.05);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  header h1{font-size:1.15em;color:var(--c)}
+  main{max-width:900px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:18px;align-items:stretch}
+  h2{font-size:1.5em;color:var(--c);text-align:center}
+  .sub{color:var(--muted);text-align:center;font-size:.9em}
+  button{font-family:inherit;font-size:1em;padding:10px 18px;border:none;border-radius:99px;background:var(--c);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+  button:active{transform:translateY(3px);box-shadow:none}
+  button.ghost{background:#e2e8f0;color:var(--ink)} button.alt{background:var(--ok)}
+  .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .item{background:#fff;border-radius:18px;padding:14px;box-shadow:0 5px 0 rgba(0,0,0,.06);display:flex;gap:12px;align-items:center;cursor:pointer;border:3px solid transparent;text-decoration:none;color:inherit}
+  .item:hover{border-color:var(--yellow)}
+  .item .ic{font-size:2.2em}
+  .item b{display:block}
+  .item small{color:var(--muted)}
+  .item .best{margin-left:auto;font-size:.9em;white-space:nowrap}
+  .q{background:#fff;border-radius:22px;padding:20px 16px;box-shadow:0 6px 0 rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .consigne{font-weight:bold;font-size:1.05em}
+  .prompt{font-size:1.3em}
+  .pic{font-size:4.5em;line-height:1.1}
+  .frpic{display:inline-block;color:var(--purple);border:3px dashed #d8b4fe;border-radius:14px;padding:6px 14px;font-size:1.3em}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+  .opt{background:#f8fafc;border:3px solid #e2e8f0;border-radius:16px;padding:14px 10px;font-size:1.1em;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:none}
+  .opt.e{font-size:2.6em;padding:8px}
+  .opt.ok{border-color:var(--ok);background:var(--okbg)} .opt.ko{border-color:var(--ko);background:var(--kobg)}
+  .opt:disabled{cursor:default}
+  input.w{font-family:inherit;font-size:1.3em;padding:10px 14px;border-radius:14px;border:3px solid #cbd5e1;text-align:center;width:min(100%,420px)}
+  input.w.ok{border-color:var(--ok);background:var(--okbg)} input.w.ko{border-color:var(--ko);background:var(--kobg)}
+  .fb{min-height:1.6em;font-weight:bold}
+  .fb.ok{color:var(--ok)} .fb.ko{color:var(--ko)}
+  .bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;width:100%}
+  .bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .scene{position:relative;width:min(100%,360px);height:170px;margin:0 auto;background:#f8fafc;border-radius:16px}
+  .scene span{position:absolute;transform:translate(-50%,-50%);line-height:1}
+  .stars{font-size:3em}
+  .letter{background:#fff;border-left:10px solid var(--c);border-radius:16px;padding:18px 20px;text-align:left;line-height:1.9;box-shadow:0 6px 0 rgba(0,0,0,.06)}
+  .letter input,.letter select{font-family:inherit;font-size:1em;padding:4px 8px;border-radius:10px;border:2px solid #cbd5e1;max-width:100%}
+  .tip{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:10px 14px;font-size:.9em}
+</style>
+</head>
+<body>
+<header>
+  <h1>🥞 6A • Entraînements – Chapter 3 : Pancake party!</h1>
+  <button class="ghost" onclick="location.hash=''">📋 Tous les entraînements</button>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===== Vocabulaire (Chapter 3 – Pancake party) ===== */
+const V=a=>a.map(x=>({e:x[0],w:x[1],fr:x[2]}));
+const F=V([["😀","happy","content"],["🙂","fine","bien"],["😐","so-so","comme ci, comme ça"],["😢","sad","triste"],["😴","tired","fatigué"],["😠","angry","en colère"],["😋","hungry","j'ai faim"],["🥤","thirsty","j'ai soif"],["🥵","hot","j'ai chaud"],["🥶","cold","j'ai froid"],["🤒","sick","malade"],["😍","in love","amoureux"]]);
+const NW=["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+const N=NW.map((w,i)=>({e:String(i+1),w,fr:String(i+1)}));
+const FO=V([["🥞","a pancake","une crêpe"],["🥤","a drink","une boisson"],["🍬","candy","des bonbons"],["🍓","jam","de la confiture"],["🍫","Nutella","du Nutella"],["","sugar","du sucre"],["🧃","juice","du jus"],["💧","water","de l'eau"],["🥛","milk","du lait"],["🥚","eggs","des œufs"],["🌾","flour","de la farine"],["🧈","butter","du beurre"]]);
+const PH=V([["","Sit down.","Asseyez-vous."],["","Would you like a drink?","Voulez-vous une boisson ?"],["","Would you like a pancake?","Voulez-vous un pancake ?"],["","Would you like some candy?","Voulez-vous des bonbons ?"],["","Would you like some jam?","Voulez-vous de la confiture ?"],["","Would you like some water?","Voulez-vous de l'eau ?"],["","Yes, please.","Oui, s'il vous plaît."],["","No, thank you.","Non, merci."],["","You're welcome!","De rien !"],["","Can I have a pancake, please?","Puis-je avoir un pancake, s'il vous plaît ?"]]);
+const QU=V([["","What's your name?","Comment tu t'appelles ?"],["","What class are you in?","En quelle classe es-tu ?"],["","How are you?","Comment vas-tu ?"],["","How old are you?","Quel âge as-tu ?"]]);
+const D=V(["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map((w,i)=>["",w,["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"][i]]));
+const M=V(["January","February","March","April","May","June","July","August","September","October","November","December"].map((w,i)=>["",w,["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][i]]));
+const pics=s=>s.filter(v=>v.e);
+
+/* ===== Générateurs de questions ===== */
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>sh(a).slice(0,n);
+function others(set,v,n,key="w"){return pick(set.filter(x=>x[key]!==v[key]),n)}
+const listenQ=(set,n)=>pick(pics(set),n).map(v=>({k:"listen",say:v.w,c:"Écoute et clique sur la bonne image 🔊",opts:sh([v,...others(pics(set),v,3)]).map(o=>({h:o.e,ok:o===v,e:1})),ans:v.w}));
+const picWordQ=(set,n)=>pick(pics(set),n).map(v=>({k:"qcm",c:"Clique sur le bon mot",p:`<div class="pic">${v.e}</div>`,opts:sh([v,...others(set,v,3)]).map(o=>({h:o.w,ok:o===v})),ans:v.w,say:v.w}));
+const frEnQ=(set,n)=>pick(set,n).map(v=>({k:"qcm",c:"Comment dit-on en anglais… ?",p:`<span class="frpic">${v.fr}</span>`,opts:sh([v,...others(set,v,3)]).map(o=>({h:o.w,ok:o===v})),ans:v.w,say:v.w}));
+const writeQ=(set,n,c)=>pick(set,n).map(v=>({k:"write",c:c||"Écris le mot en anglais",p:v.e?`<div class="pic">${v.e}</div>`+(v.fr!==v.e?`<div class="sub">${v.fr}</div>`:""):`<span class="frpic">${v.fr}</span>`,ans:v.w,say:v.w}));
+const mcq=(list,c)=>list.map(([p,good,...bad])=>({k:"qcm",c,p,opts:sh([good,...bad]).map(o=>({h:o,ok:o===good})),ans:good,say:good}));
+const feelQ=n=>pick(F,n).map(v=>({k:"qcm",c:"How are you?",p:`<div class="pic">${v.e}</div>`,opts:sh([v,...others(F,v,2)]).map(o=>({h:"I am "+o.w+".",ok:o===v})),ans:"I am "+v.w+".",say:"I am "+v.w+"."}));
+const ageQ=n=>pick(N.slice(9,15),n).map(v=>({k:"qcm",c:"How old are you? 🎂",p:`<div class="pic" style="font-size:3em">${v.e}</div>`,opts:sh([v,...others(N.slice(8,17),v,2)]).map(o=>({h:"I am "+o.w+".",ok:o===v})),ans:"I am "+v.w+".",say:"I am "+v.w+" years old."}));
+const afterQ=(set,n,word)=>pick(set.slice(0,-1),n).map(v=>{const i=set.indexOf(v),good=set[i+1];return {k:"qcm",c:`Which ${word} comes after <b>${v.w}</b>?`,p:`<span class="frpic">${v.w} → ?</span>`,opts:sh([good,...others(set.filter(x=>x!==v),good,2)]).map(o=>({h:o.w,ok:o===good})),ans:good.w,say:good.w}});
+const QA=[["What's your name?","My name is Tom."],["What class are you in?","I am in 6A."],["How are you?","I am happy."],["How old are you?","I am eleven."]];
+const qaQ=()=>sh(QA).map(([q,a])=>({k:"qcm",c:"Choisis la bonne réponse 💬",p:`<b>${q}</b>`,opts:sh(QA.map(x=>x[1])).map(o=>({h:o,ok:o===a})),ans:a,say:q+" "+a}));
+
+/* ===== Les 14 entraînements ===== */
+const SESS=[
+ {n:1,ic:"🥞",t:"Name and class",d:"What's your name? What class are you in?",q:()=>[...mcq(sh([["Comment tu t'appelles ?","What's your name?","How are you?","How old are you?"],["Je m'appelle Lina.","My name is Lina.","I am Lina years old.","I am in Lina."],["En quelle classe es-tu ?","What class are you in?","What's your name?","How old are you?"],["Je suis en 6A.","I am in 6A.","My name is 6A.","I am 6A years old."]]),"Comment dit-on en anglais… ?"),...qaQ().slice(0,2),...writeQ(V([["","My name is","Je m'appelle…"],["","I am in","Je suis en… (classe)"]]),2,"Écris en anglais")]},
+ {n:2,ic:"😀",t:"How are you? (1)",d:"Écouter et reconnaître les humeurs",q:()=>[...listenQ(F,5),...picWordQ(F,5)]},
+ {n:3,ic:"🎲",t:"How are you? (2)",d:"Écrire les humeurs + I am…",q:()=>[...feelQ(4),...writeQ(F,4,"How are you? Écris le mot")]},
+ {n:4,ic:"🔢",t:"Numbers 1 – 20",d:"Écouter et écrire les nombres",q:()=>[...listenQ(N,5),...writeQ(N,5,"Écris le nombre en lettres")]},
+ {n:5,ic:"🎂",t:"How old are you?",d:"Dire son âge",q:()=>[...ageQ(5),...mcq([["Quel âge as-tu ?","How old are you?","How are you?","What's your name?"],["J'ai douze ans.","I am twelve years old.","I have twelve years.","I am twelve years."]],"Comment dit-on en anglais… ?")]},
+ {n:6,ic:"🙋",t:"Introduce yourself",d:"Se présenter + his / her",q:()=>[...mcq(sh([["👦 What's … name? (Ben)","His name is Ben.","Her name is Ben."],["👧 What's … name? (Jenny)","Her name is Jenny.","His name is Jenny."],["👦 What's … name? (Adam)","His name is Adam.","Her name is Adam."],["👧 What's … name? (Sara)","Her name is Sara.","His name is Sara."]]),"His or her?"),...qaQ()]},
+ {n:7,ic:"🎤",t:"Révisions : je me présente",d:"Toutes les questions de la Part 1",q:()=>sh([...qaQ(),...feelQ(2),...ageQ(2),...picWordQ(F,2)])},
+ {n:8,ic:"🥞",t:"Pancakes and drinks",d:"Le vocabulaire de la fête",q:()=>[...listenQ(FO,4),...picWordQ(FO,4),...frEnQ(FO,2)]},
+ {n:9,ic:"💬",t:"Translate the sentences",d:"Les phrases de la fête",q:()=>frEnQ(PH,8)},
+ {n:10,ic:"🍽️",t:"Let's practise the party!",d:"Que répondre ?",q:()=>mcq(sh([["🧑‍🍳 « Would you like a drink? »  🙋 Oui !","Yes, please.","You're welcome!","Sit down."],["🧑‍🍳 « Would you like some jam? »  🙋 Non !","No, thank you.","Yes, please.","Can I have a pancake?"],["🙋 « Thank you! »  🧑‍🍳 …","You're welcome!","No, thank you.","Sit down."],["🧑‍🍳 Pour faire asseoir l'invité :","Sit down.","Would you like a drink?","You're welcome!"],["🙋 Pour demander un pancake :","Can I have a pancake, please?","Would you like a pancake?","Sit down."],["🧑‍🍳 Pour proposer de l'eau :","Would you like some water?","Can I have some water?","No, thank you."]]),"Choisis la bonne phrase 💬")},
+ {n:11,ic:"📅",t:"Days of the week",d:"Les jours de la semaine",q:()=>[...frEnQ(D,5),...afterQ(D,3,"day"),...writeQ(D,2,"Écris le jour en anglais (avec une majuscule)")]},
+ {n:12,ic:"🗓️",t:"Months of the year",d:"Les mois de l'année",q:()=>[...frEnQ(M,5),...afterQ(M,3,"month"),...writeQ(M,2,"Écris le mois en anglais (avec une majuscule)")]},
+ {n:13,ic:"📆",t:"What's the date today?",d:"Écrire la date en anglais",q:()=>mcq(sh([["mardi 5 avril","Tuesday, April 5th","April Tuesday 5th","Tuesday, 5 April th"],["lundi 3 mars","Monday, March 3rd","Monday, March 3th","March Monday 3rd"],["vendredi 1er mai","Friday, May 1st","Friday, May 1th","Friday, May 1nd"],["mercredi 22 juin","Wednesday, June 22nd","Wednesday, June 22th","Wednesday, June 22st"],["1er (premier)","1st","1th","1nd"],["2e (deuxième)","2nd","2th","2rd"],["3e (troisième)","3rd","3th","3st"],["15e","15th","15st","15rd"]]),"Choisis la bonne réponse 📅")},
+ {n:14,ic:"✉️",t:"Write the invitation",d:"Ma carte d'invitation",letter:true}
+];
+
+/* ===== Voix ===== */
+let voice=null;function lv(){voice=(()=>{const vs=speechSynthesis.getVoices();const en=vs.filter(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith("en"));
+  const pref=["Serena","Kate","Stephanie","Martha","Google UK English Female","Libby","Sonia","Hazel","Susan","Maisie","Samantha","Karen","Moira","Tessa","Aria","Jenny","Zira","Google US English"];
+  const male=/(Daniel|Arthur|Oliver|Ryan|George|Thomas|Alex|Fred|Rishi|Aaron|Guy|David|Mark|James|Male)/i;
+  for(const n of pref){const f=en.find(v=>v.name.includes(n));if(f)return f}
+  return en.find(v=>/female|woman/i.test(v.name))||en.find(v=>v.lang.replace("_","-")==="en-GB"&&!male.test(v.name))||en.find(v=>!male.test(v.name))||en[0]||null})()}
+if('speechSynthesis' in window){lv();speechSynthesis.onvoiceschanged=lv}
+function say(t,r=.85){if(!t||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\w\s',.!?-]/g,""));u.lang="en-GB";if(voice)u.voice=voice;u.rate=r*.92;u.pitch=1.1;speechSynthesis.speak(u)}
+
+/* ===== Stockage du meilleur score (facultatif) ===== */
+const best=n=>{try{return +localStorage.getItem("c3best"+n)||0}catch(e){return 0}};
+const saveBest=(n,s)=>{try{if(s>best(n))localStorage.setItem("c3best"+n,s)}catch(e){}};
+const starsFor=p=>p>=.9?"⭐⭐⭐":p>=.6?"⭐⭐":p>0?"⭐":"";
+
+/* ===== Pages ===== */
+const app=document.getElementById('app');
+function menu(){app.innerHTML=`<h2>Choisis ton entraînement 🏋️</h2><p class="sub">Fais l'entraînement de la séance du jour, autant de fois que tu veux !</p>
+ <div class="list">${SESS.map(s=>`<a class="item" href="#s${s.n}"><span class="ic">${s.ic}</span><span><b>Séance ${s.n} : ${s.t}</b><small>${s.d}</small></span><span class="best">${s.letter?"":starsFor(best(s.n)/100)}</span></a>`).join('')}</div>
+ <div class="tip">🔊 Allume le son pour les exercices d'écoute. Utilise Chrome, Edge ou Safari.</div>`}
+let Q=[],qi=0,score=0,cur=null,done=false;
+function start(s){cur=s;if(s.letter)return letter();Q=s.q();qi=0;score=0;draw()}
+function draw(){const q=Q[qi];done=false;
+  app.innerHTML=`<h2>${cur.ic} Séance ${cur.n} : ${cur.t}</h2><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div>
+  <div class="q"><div class="consigne">${q.c}</div>
+   ${q.k==="listen"?`<div class="row"><button class="alt" onclick="say(Q[qi].say)">🔊 Écouter</button><button class="ghost" onclick="say(Q[qi].say,.55)">🐢 Lentement</button></div>`:`<div class="prompt">${q.p}</div>`}
+   ${q.k==="write"?`<input class="w" id="w" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…" onkeydown="if(event.key==='Enter')check()"><button onclick="check()">Valider ✔️</button>`
+     :`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${o.e?'e':''}" onclick="choose(${i},this)">${o.h}</button>`).join('')}</div>`}
+   <div class="fb" id="fb"></div><div class="row" id="nx"></div></div>
+  <p class="sub">Question ${qi+1} / ${Q.length} • Score : ${score}</p>`;
+  if(q.k==="listen")setTimeout(()=>say(q.say),300);
+  if(q.k==="write")document.getElementById('w').focus()}
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[!?.,]/g,"").replace(/^(a|an|the) /,"").replace(/-/g," ").replace(/\s+/g," ").trim();
+function result(ok){if(done)return;done=true;const q=Q[qi];if(ok)score++;
+  const fb=document.getElementById('fb');fb.className="fb "+(ok?"ok":"ko");
+  fb.innerHTML=ok?`✅ Bravo ! ${q.show||""}`:`❌ La bonne réponse : <u>${q.ans}</u>${q.show&&q.show!==q.ans?` – ${q.show}`:""}`;
+  if(q.say)say(q.say);
+  document.getElementById('nx').innerHTML=`<button onclick="next()">${qi+1<Q.length?"Suivant ▶":"Voir mon score 🏆"}</button>`}
+function choose(i,el){if(done)return;const q=Q[qi];const ok=q.opts[i].ok;el.classList.add(ok?'ok':'ko');
+  if(!ok)document.querySelectorAll('.opt').forEach((b,j)=>{if(q.opts[j].ok)b.classList.add('ok')});
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);result(ok)}
+function check(){const i=document.getElementById('w');if(!i.value.trim())return;const ok=norm(i.value)===norm(Q[qi].ans);i.className="w "+(ok?"ok":"ko");i.disabled=true;result(ok)}
+function next(){qi++;if(qi<Q.length)return draw();const p=score/Q.length;saveBest(cur.n,Math.round(p*100));
+  app.innerHTML=`<div class="q"><div class="stars">${starsFor(p)||"💪"}</div><h2>${p>=.9?"Excellent !":p>=.6?"Bien joué !":"Continue, tu vas y arriver !"}</h2>
+   <p class="prompt">${score} / ${Q.length}</p><div class="row"><button onclick="start(cur)">🔁 Recommencer</button><button class="ghost" onclick="location.hash=''">📋 Autre entraînement</button></div></div>`;
+  say(p>=.6?"Well done!":"Try again!")}
+
+/* ===== Séance 14 : invitation ===== */
+function letter(){const days=D.map(v=>`<option>${v.w}</option>`).join(''),months=M.map(v=>`<option>${v.w}</option>`).join('');
+ const ord=n=>n+(n%10==1&&n!=11?"st":n%10==2&&n!=12?"nd":n%10==3&&n!=13?"rd":"th");
+ const nums=Array.from({length:31},(_,i)=>`<option>${ord(i+1)}</option>`).join('');
+ const hours=[1,2,3,4,5].map(h=>`<option>${h}:00 pm</option>`).join('');
+ app.innerHTML=`<h2>✉️ Séance 14 : Write the invitation</h2><p class="sub">Complète ton invitation, écoute-la, puis recopie-la sur ta carte.</p>
+ <div class="letter">Hi everyone!<br>You are invited to a <b>Pancake Party</b>! 🥞<br>
+ <select id="i1">${days}</select>, <select id="i2">${months}</select> <select id="i3">${nums}</select><br>
+ From <select id="i4">${hours}</select> to <select id="i5">${hours}</select><br>
+ Room <input id="i6" size="3" placeholder="…"><br>See you soon!<br><input id="i7" size="14" placeholder="ta signature"></div>
+ <div class="row"><button class="alt" onclick="readL()">🔊 Écouter mon invitation</button><button class="ghost" onclick="location.hash=''">📋 Autre entraînement</button></div>
+ <div class="tip">💡 La date en anglais : le jour, le mois, puis le numéro avec st, nd, rd ou th : « Tuesday, April 5th ».</div>`;
+ document.getElementById('i1').selectedIndex=1;document.getElementById('i2').selectedIndex=3;document.getElementById('i3').selectedIndex=4;
+ document.getElementById('i4').selectedIndex=2;document.getElementById('i5').selectedIndex=3}
+function readL(){const g=id=>document.getElementById(id).value;const n=parseInt(g('i3'));const o=["","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth","twenty-first","twenty-second","twenty-third","twenty-fourth","twenty-fifth","twenty-sixth","twenty-seventh","twenty-eighth","twenty-ninth","thirtieth","thirty-first"][n];
+ say(`Hi everyone! You are invited to a Pancake Party! ${g('i1')}, the ${o} of ${g('i2')}. From ${g('i4').replace(':00 pm','')} pm to ${g('i5').replace(':00 pm','')} pm. ${g('i6')?'Room '+g('i6')+'.':''} See you soon! ${g('i7')}`)}
+
+/* ===== Routeur ===== */
+function route(){speechSynthesis&&speechSynthesis.cancel();const m=location.hash.match(/^#s(\d+)/);const s=m&&SESS.find(x=>x.n==+m[1]);if(s)start(s);else menu();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

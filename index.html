@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6A Anglais – Chapter 3 – Pancake party</title>
+<style>
+  :root{
+    --bg:#fbf6ee; --ink:#1f2a44; --muted:#64748b; --card:#fff;
+    --hal:#ea580c; --hal2:#7c3aed; --xmas:#b91c1c; --xmas2:#15803d;
+    --blue:#1d4ed8; --green:#15803d; --red:#dc2626; --yellow:#fde68a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",Arial,sans-serif;overflow:hidden}
+  #stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7vh 5vw 11vh;text-align:center;gap:2.4vh}
+  #stage.menu{justify-content:flex-start;overflow:auto;padding-top:4vh}
+  .tag{position:absolute;top:2vh;left:2vw;font-size:2.2vh;padding:.6vh 1.4vw;border-radius:99px;color:#fff;background:var(--c,var(--blue))}
+  .time{position:absolute;top:2vh;right:2vw;font-size:2.4vh;color:var(--muted)}
+  h1{font-size:7.5vh;line-height:1.1;color:var(--c,var(--blue))}
+  h2{font-size:5.6vh;color:var(--c,var(--blue))}
+  h3{font-size:3.8vh}
+  p,li{font-size:3.8vh;line-height:1.35}
+  .big{font-size:5.2vh}
+  .small{font-size:2.8vh;color:var(--muted)}
+  .box{background:var(--card);border-radius:3vh;padding:3vh 3vw;box-shadow:0 .8vh 0 rgba(0,0,0,.08);max-width:88vw}
+  .goal{background:var(--yellow);border-radius:2vh;padding:2vh 3vw;font-size:3.4vh;max-width:80vw}
+  .emoji{font-size:20vh;line-height:1}
+  button{font-family:inherit;font-size:3vh;padding:1.3vh 2.2vw;border:none;border-radius:99px;background:var(--c,var(--blue));color:#fff;cursor:pointer;box-shadow:0 .6vh 0 rgba(0,0,0,.18)}
+  button:active{transform:translateY(.4vh);box-shadow:none}
+  button.alt{background:var(--green)} button.warn{background:var(--red)} button.ghost{background:#e2e8f0;color:var(--ink)}
+  .btns{display:flex;gap:1.4vw;flex-wrap:wrap;justify-content:center}
+  .answer{visibility:hidden;color:var(--green);font-weight:bold}
+  .answer.show{visibility:visible}
+  .card{background:var(--card);border-radius:2.5vh;padding:1.6vh 1vw;box-shadow:0 .7vh 0 rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .card .e{font-size:10vh;line-height:1.1}
+  .card .w{font-size:3vh;font-weight:bold}
+  .grid6{display:grid;grid-template-columns:repeat(3,22vw);gap:2.2vh 2vw}
+  .grid6 .card{min-height:21vh}
+  .card.gap{background:transparent;box-shadow:none;border:.5vh dashed #cbd5e1}
+  .card.gap *{visibility:hidden}
+  .fcgrid{display:grid;gap:1.8vh 1.6vw;width:88vw}
+  .fcgrid .card{min-height:17vh}
+  .fcgrid .card .e{font-size:8vh}
+  .fcgrid .card .w{font-size:2.6vh}
+  ol.q{text-align:left;list-style:none;display:flex;flex-direction:column;gap:1.4vh;max-width:88vw}
+  ol.q li{cursor:pointer;background:var(--card);border-radius:2vh;padding:1.1vh 2vw;box-shadow:0 .5vh 0 rgba(0,0,0,.06);font-size:3.5vh}
+  ol.q li .n{display:inline-block;width:4.6vh;height:4.6vh;line-height:4.6vh;text-align:center;border-radius:50%;background:var(--yellow);margin-right:1vw;font-size:3vh}
+  ol.q li .answer{margin-left:1vw}
+  .choices{display:grid;grid-template-columns:repeat(2,minmax(28vw,1fr));gap:2vh 2vw}
+  .choice{background:var(--card);border-radius:2.5vh;box-shadow:0 .6vh 0 rgba(0,0,0,.08);cursor:pointer;font-size:3.8vh;display:flex;align-items:center;justify-content:center;min-height:15vh;border:.5vh solid transparent;padding:1vh 1vw}
+  .choice .e{font-size:10vh}
+  .choice.ok{border-color:var(--green);background:#dcfce7} .choice.ko{border-color:var(--red);background:#fee2e2}
+  .memo{display:grid;gap:1.4vh 1vw;width:92vw}
+  .mc{perspective:1000px;height:16vh;cursor:pointer}
+  .mc .in{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+  .mc.flip .in,.mc.done .in{transform:rotateY(180deg)}
+  .mc .f,.mc .b{position:absolute;inset:0;border-radius:2vh;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;box-shadow:0 .5vh 0 rgba(0,0,0,.1);padding:1vh}
+  .mc .f{background:linear-gradient(135deg,var(--c,#1d4ed8),#1f2a44);color:#fff;font-size:6vh}
+  .mc .b{background:#fff;transform:rotateY(180deg);font-size:2.8vh;font-weight:bold}
+  .mc .b .e{font-size:9vh;font-weight:normal}
+  .mc.done .b{background:#dcfce7}
+  .card p{font-size:inherit}
+  .film{display:flex;gap:3vw;align-items:center;justify-content:center;flex-wrap:wrap}
+  .film .clap{font-size:16vh}
+  .ep{font-size:6vh;font-weight:bold;color:var(--c)}
+  /* Where is the monster */
+  .scene{position:relative;width:60vw;height:38vh;background:var(--card);border-radius:3vh;box-shadow:0 .8vh 0 rgba(0,0,0,.08)}
+  .scene .obj{position:absolute;font-size:15vh;line-height:1;transform:translate(-50%,-50%)}
+  .scene .mon{position:absolute;font-size:9vh;line-height:1;transform:translate(-50%,-50%)}
+  .scene .floor{position:absolute;left:5%;right:5%;bottom:12%;border-bottom:.6vh solid #cbd5e1}
+  .prep{display:flex;flex-wrap:wrap;gap:1.2vh 1vw;justify-content:center;max-width:90vw}
+  .prep .card{min-width:13vw;padding:1vh 1vw}
+  .prep .card .e{font-size:6vh}
+  .tf{display:grid;grid-template-columns:1fr auto;gap:1.2vh 2vw;align-items:center;max-width:86vw;text-align:left}
+  .tf .s{background:var(--card);border-radius:2vh;padding:1.1vh 2vw;font-size:3.3vh;box-shadow:0 .5vh 0 rgba(0,0,0,.06);cursor:pointer}
+  .tf .a{font-size:3.3vh;font-weight:bold;visibility:hidden;white-space:nowrap}
+  .tf .a.show{visibility:visible}
+  .prof{position:absolute;bottom:9.5vh;left:50%;transform:translateX(-50%);font-size:2.3vh;color:var(--muted);background:#ffffffb0;padding:.7vh 1.5vw;border-radius:1vh;max-width:84vw}
+  .letter{background:#fff;border-radius:2vh;padding:3vh 4vw;box-shadow:0 .8vh 0 rgba(0,0,0,.08);text-align:left;font-size:3.6vh;line-height:1.7;border-left:1.2vh solid var(--xmas)}
+  .letter u{text-decoration:none;border-bottom:.35vh dotted var(--ink);padding:0 3vw}
+  .dark{position:fixed;inset:0;background:#0f172a;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:3vh;z-index:50;cursor:pointer}
+  .dark.show{display:flex}
+  .dark p{font-size:9vh}
+  nav{position:fixed;bottom:1.8vh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:1.6vw;z-index:40}
+  nav button{font-size:2.3vh;padding:.8vh 1.5vw;background:#1f2a44cc}
+  #count{font-size:2.3vh;color:var(--muted);min-width:8vw;text-align:center}
+  /* Menu */
+  .weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vh 2vw;width:92vw;max-width:1500px}
+  .week{background:#fff;border-radius:2.5vh;padding:2vh 1.4vw;box-shadow:0 .7vh 0 rgba(0,0,0,.07);text-align:left}
+  .week h3{font-size:2.6vh;color:var(--muted);margin-bottom:1vh}
+  .sess{display:flex;align-items:center;gap:1vw;padding:1.2vh 1vw;border-radius:1.6vh;cursor:pointer;border:.4vh solid transparent}
+  .sess:hover{border-color:var(--yellow);background:#fffbeb}
+  .sess .ic{font-size:5.5vh}
+  .sess b{display:block;font-size:2.8vh}
+  .sess span{font-size:2.2vh;color:var(--muted)}
+  .frpic{display:inline-block;color:var(--hal2);border:.4vh dashed #d8b4fe;border-radius:1.5vh;padding:.6vh 1vw;line-height:1.2;font-family:inherit}
+  .vocab{display:flex;flex-wrap:wrap;gap:1vh 1vw;justify-content:center;max-width:90vw}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="dark" id="dark"><p id="darkTxt">🙈 Close your eyes!</p><p style="font-size:3.5vh">(clic pour « Open your eyes! »)</p></div>
+<nav id="nav">
+  <button onclick="home()">🏠</button>
+  <button onclick="go(-1)">◀</button>
+  <span id="count"></span>
+  <button onclick="go(1)">▶</button>
+  <button onclick="fs()">Plein écran</button>
+</nav>
+
+<script>
+/* ================= VOCABULAIRE (Chapter 3 – Pancake party) ================= */
+const SETS={
+ questions:[
+  {e:"🏷️",w:"What's your name?",fr:"Comment tu t'appelles ?"},
+  {e:"🏫",w:"What class are you in?",fr:"En quelle classe es-tu ?"},
+  {e:"🙂❓",w:"How are you?",fr:"Comment vas-tu ?"},
+  {e:"🎂",w:"How old are you?",fr:"Quel âge as-tu ?"},
+  {e:"🏠",w:"Where do you live?",fr:"Où habites-tu ?"}
+ ],
+ feelings:[
+  {e:"😀",w:"happy",fr:"content"},{e:"🙂",w:"fine",fr:"bien"},{e:"😐",w:"so-so",fr:"comme ci, comme ça"},
+  {e:"😢",w:"sad",fr:"triste"},{e:"😴",w:"tired",fr:"fatigué"},{e:"😠",w:"angry",fr:"en colère"},
+  {e:"😋",w:"hungry",fr:"j'ai faim"},{e:"🥤",w:"thirsty",fr:"j'ai soif"},{e:"🥵",w:"hot",fr:"j'ai chaud"},
+  {e:"🥶",w:"cold",fr:"j'ai froid"},{e:"🤒",w:"sick",fr:"malade"},{e:"😍",w:"in love",fr:"amoureux"}
+ ],
+ numbers:["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"].map((w,i)=>({e:String(i+1),w,fr:String(i+1)})),
+ ages:["ten","eleven","twelve","thirteen","fourteen"].map((w,i)=>({e:String(i+10),w,fr:String(i+10)+" ans"})),
+ food:[
+  {e:"🥞",w:"a pancake",fr:"une crêpe"},{e:"🥤",w:"a drink",fr:"une boisson"},{e:"🍬",w:"candy",fr:"des bonbons"},
+  {e:"🍓",w:"jam",fr:"de la confiture"},{e:"🍫",w:"Nutella",fr:"du Nutella"},{e:"",w:"sugar",fr:"du sucre"},
+  {e:"🧃",w:"juice",fr:"du jus"},{e:"💧",w:"water",fr:"de l'eau"},{e:"🥛",w:"milk",fr:"du lait"},
+  {e:"🥚",w:"eggs",fr:"des œufs"},{e:"🌾",w:"flour",fr:"de la farine"},{e:"🧈",w:"butter",fr:"du beurre"}
+ ],
+ phrases:[
+  {e:"🪑",w:"Sit down.",fr:"Asseyez-vous."},{e:"🥤❓",w:"Would you like a drink?",fr:"Voulez-vous une boisson ?"},
+  {e:"🥞❓",w:"Would you like a pancake?",fr:"Voulez-vous un pancake ?"},{e:"🍬❓",w:"Would you like some candy?",fr:"Voulez-vous des bonbons ?"},
+  {e:"🍓❓",w:"Would you like some jam?",fr:"Voulez-vous de la confiture ?"},{e:"🍫❓",w:"Would you like some Nutella?",fr:"Voulez-vous du Nutella ?"},
+  {e:"🧃❓",w:"Would you like some juice?",fr:"Voulez-vous du jus ?"},{e:"💧❓",w:"Would you like some water?",fr:"Voulez-vous de l'eau ?"},
+  {e:"👍",w:"Yes, please.",fr:"Oui, s'il vous plaît."},{e:"✋",w:"No, thank you.",fr:"Non, merci."},
+  {e:"😊",w:"You're welcome!",fr:"De rien !"},{e:"🙋",w:"Can I have a pancake, please?",fr:"Puis-je avoir un pancake, s'il vous plaît ?"}
+ ],
+ days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map((w,i)=>({e:"",w,fr:["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"][i]})),
+ months:["January","February","March","April","May","June","July","August","September","October","November","December"].map((w,i)=>({e:"",w,fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][i]}))
+};
+SETS.mix=[...SETS.feelings.slice(0,6),...SETS.food.filter(v=>v.e).slice(0,6)];
+
+/* ================= SÉANCES ================= */
+const P1="#2563eb",P2="#d97706",P3="#9333ea";
+const W1="Part 1 – Let's introduce myself",W2="Part 2 – How to organise a pancake party",W3="Part 3 – How to write an invitation";
+const SESS=[
+/* ---------- 1 ---------- */
+{n:1,week:W1,ic:"🥞",c:P1,title:"Pancake party! Name and class",sub:"Lancement du projet • What's your name? What class are you in?",slides:[
+ {t:"title",goal:"Je découvre le projet et je sais donner mon nom et ma classe."},
+ {t:"box",time:"5 min",h:"Hello everybody! 👋",html:`<p>Hello! Good morning! How are you today?</p><p>What's the date today? 📅</p>`},
+ {t:"box",time:"10 min",h:"New chapter! 🥞",html:`<p class="big"><b>CHAPTER 3 : PANCAKE PARTY!</b></p><p>🎯 Tâche finale : <b>organiser et animer une pancake party</b> en anglais.</p><p>1️⃣ Je me présente &nbsp; 2️⃣ J'organise la fête &nbsp; 3️⃣ J'écris une invitation ✉️</p>`,prof:"Montrer la présentation du projet (CHAPTER 3 PRESENTATION) et faire deviner : What is a pancake?"},
+ {t:"box",time:"8 min",h:"What's your name? 🏷️",html:`<p class="big">— What's your name?</p><p class="big">— <b>My name is</b> Tom.</p><p>&nbsp;</p><p class="big">— What class are you in? 🏫</p><p class="big">— <b>I am in</b> 6A.</p>`,prof:"Faire répéter en chœur, puis par rangée, puis chaque élève."},
+ {t:"box",time:"10 min",h:"Chain game 🔗",html:`<p>A : « My name is Lina. <b>What's your name?</b> »</p><p>B : « My name is Adam. <b>What's your name?</b> » …</p><p>Puis même chose avec : « I am in 6A. <b>What class are you in?</b> »</p>`,prof:"Faire passer une balle : celui qui l'attrape répond puis pose la question au suivant."},
+ {t:"slate",time:"8 min",h:"ARDOISES ! ✍️ Translate",qs:[["Comment tu t'appelles ?","What's your name?"],["Je m'appelle …","My name is …"],["En quelle classe es-tu ?","What class are you in?"],["Je suis en 6A.","I am in 6A."]],prof:"Les mots restent au tableau. « Slates up! » puis clic pour la réponse."},
+ {t:"box",time:"10 min",h:"Trace écrite 📒",html:`<p>Date + <b>CHAPTER 3 : PANCAKE PARTY!</b></p><p>Lesson 1 : What's your name? → My name is …</p><p>What class are you in? → I am in 6A.</p>`},
+ {t:"bye",hw:"Savoir dire mon nom et ma classe en anglais"}
+]},
+/* ---------- 2 ---------- */
+{n:2,week:W1,ic:"😀",c:P1,title:"How are you? (1)",sub:"Les humeurs : happy, sad, tired…",slides:[
+ {t:"title",goal:"Je sais dire comment je vais et demander à quelqu'un comment il va."},
+ {t:"slate",time:"5 min",h:"Warm-up ✍️",qs:[["What's your name?","My name is …"],["What class are you in?","I am in 6A."]],prof:"Rebrassage oral rapide, 3 ou 4 élèves."},
+ {t:"cards",time:"10 min",set:"feelings",h:"How are you? 😀",prof:"Montrer chaque carte en mimant. La classe répète : fort / chuchoté / triste / fatigué…"},
+ {t:"say",time:"8 min",set:"feelings"},
+ {t:"box",time:"5 min",h:"La phrase 📌",html:`<p class="big">— <b>How are you?</b></p><p class="big">— <b>I am</b> happy. 😀 &nbsp; — <b>I am</b> tired. 😴</p><p class="small">Étiquettes au tableau : How • are • you • ? &nbsp;/&nbsp; I • am</p>`,prof:"Remettre les étiquettes dans l'ordre avec les élèves."},
+ {t:"wm",time:"7 min",set:"feelings"},
+ {t:"box",time:"12 min",h:"Trace écrite 📒",html:`<p>Lesson 2 : How are you?</p><p>Fiche leçon <b>flashcards feelings</b> : colle et complète.</p>`},
+ {t:"bye",hw:"Apprendre 6 humeurs (happy, sad, tired, angry, hungry, fine)"}
+]},
+/* ---------- 3 ---------- */
+{n:3,week:W1,ic:"🎲",c:P1,title:"How are you? (2)",sub:"Loto des humeurs + exercices par team",slides:[
+ {t:"title",goal:"Je reconnais et j'écris les humeurs."},
+ {t:"flash",time:"5 min",set:"feelings"},
+ {t:"listen",time:"8 min",set:"feelings"},
+ {t:"box",time:"12 min",h:"Loto feelings! 🎲",html:`<p>Chacun a sa planche de loto.</p><p class="big">Écoute : « I am <b>hungry</b>! » → pose un jeton.</p><p>Le premier qui a une ligne crie « <b>BINGO!</b> » et relit ses cases en anglais.</p>`,prof:"Planches-Loto du dossier « How are you ». Ensuite, un élève prend le rôle du meneur."},
+ {t:"slate",time:"8 min",h:"ARDOISES ! Write the feeling",qs:[["😴","I am tired."],["😢","I am sad."],["😋","I am hungry."],["🥶","I am cold."],["😍","I am in love."]]},
+ {t:"box",time:"12 min",h:"Exercices par team 💪",html:`<p>Team 1 : entoure la bonne flashcard.</p><p>Team 2 : entoure le bon mot.</p><p>Team 3 : relie la flashcard à la phrase.</p><p class="small">Puis pour tous : remets les mots dans l'ordre (How are you? / I am fine.)</p>`,prof:"Fiches 6e team 1, 2, 3 exo how are you."},
+ {t:"bye",hw:"Réviser les humeurs"}
+]},
+/* ---------- 4 ---------- */
+{n:4,week:W1,ic:"🔢",c:P1,title:"How old are you? (1)",sub:"Les nombres de 1 à 20",slides:[
+ {t:"title",goal:"Je sais compter jusqu'à 20 en anglais."},
+ {t:"box",time:"5 min",h:"Warm-up 😀",html:`<p class="big">How are you today?</p><p>😀 happy • 🙂 fine • 😐 so-so • 😴 tired • 😋 hungry</p>`},
+ {t:"cards",time:"10 min",set:"numbers",h:"Numbers 1 – 20 🔢"},
+ {t:"say",time:"8 min",set:"numbers"},
+ {t:"box",time:"5 min",h:"Count! 🗣️",html:`<p class="big">One, two, three… twenty!</p><p>On compte en rond : chacun dit un nombre. Puis à l'envers : twenty, nineteen…</p><p class="small">⚠ thirteen (13) / thirty (30) : bien insister sur <b>-teen</b>.</p>`},
+ {t:"wm",time:"7 min",set:"numbers"},
+ {t:"box",time:"12 min",h:"Trace écrite 📒",html:`<p>Fiche <b>LECON how old are you</b> : partie « Rappel : Numbers ».</p>`},
+ {t:"bye",hw:"Apprendre les nombres de 1 à 20"}
+]},
+/* ---------- 5 ---------- */
+{n:5,week:W1,ic:"🎂",c:P1,title:"How old are you? (2)",sub:"Dire et demander son âge",slides:[
+ {t:"title",goal:"Je sais dire mon âge et demander l'âge de quelqu'un."},
+ {t:"flash",time:"5 min",set:"numbers",h:"Warm-up: Flash! ⚡"},
+ {t:"listen",time:"8 min",set:"numbers"},
+ {t:"box",time:"6 min",h:"La phrase 📌",html:`<p class="big">— <b>How old are you?</b> 🎂</p><p class="big">— <b>I am</b> eleven <b>(years old)</b>.</p>`},
+ {t:"say",time:"6 min",set:"ages",h:"🗣️ I am …"},
+ {t:"slate",time:"10 min",h:"ARDOISES ! ✍️",qs:[["12","twelve"],["15","fifteen"],["11","eleven"],["20","twenty"],["Quel âge as-tu ?","How old are you?"],["J'ai 11 ans.","I am eleven (years old)."]]},
+ {t:"box",time:"10 min",h:"Class survey 📋",html:`<p>Pose la question à 4 camarades et note leur réponse :</p><p class="big">« How old are you? » – « I am … »</p>`,prof:"Petite grille au cahier : Name / Age."},
+ {t:"bye",hw:"Savoir dire mon âge"}
+]},
+/* ---------- 6 ---------- */
+{n:6,week:W1,ic:"🙋",c:P1,title:"Introduce yourself",sub:"Se présenter + his / her name is…",slides:[
+ {t:"title",goal:"Je sais me présenter et présenter quelqu'un."},
+ {t:"slate",time:"6 min",h:"Warm-up: Questions ❓",qs:[["🏷️","What's your name?"],["🏫","What class are you in?"],["🙂❓","How are you?"],["🎂","How old are you?"]]},
+ {t:"box",time:"8 min",h:"ID card 🪪",html:`<div style="display:flex;gap:3vw;justify-content:center;flex-wrap:wrap;text-align:left"><div><p><b>ID CARD</b></p><p>First name : Jeremy</p><p>Class : 3B</p><p>Age : 14</p><p>Today : tired 😴</p></div><div><p>Hello, <b>my name is</b> Jeremy.</p><p><b>I am in</b> 3B.</p><p><b>I am</b> fourteen <b>years old</b>.</p><p><b>I am</b> tired today.</p></div></div>`},
+ {t:"box",time:"6 min",h:"His or her? 👦👧",html:`<p class="big">👦 What's <b>his</b> name? → <b>His</b> name is Ben.</p><p class="big">👧 What's <b>her</b> name? → <b>Her</b> name is Jenny.</p><p class="small">his = son (à lui) • her = son (à elle)</p>`},
+ {t:"pick",time:"8 min",h:"His or her? 🤔",items:[["👦 What's … name? (Tom)","His name is Tom."],["👧 What's … name? (Lina)","Her name is Lina."],["👧 What's … name? (Sara)","Her name is Sara."],["👦 What's … name? (Adam)","His name is Adam."]],opts:["his","her"]},
+ {t:"box",time:"17 min",h:"Your turn! ✍️",html:`<p>Fiche <b>introduce yourself step 1</b> : complète ta carte d'identité,</p><p>puis présente-toi comme Jeremy.</p><p class="big">Hello, my name is … I am in … I am … years old. I am … today.</p>`,prof:"Les élèves s'entraînent par deux à l'oral pour l'évaluation."},
+ {t:"bye",hw:"Apprendre ma présentation par cœur",next:"Next time: évaluation orale ! 🎤"}
+]},
+/* ---------- 7 ---------- */
+{n:7,week:W1,ic:"🎤",c:P1,title:"Évaluation orale",sub:"Je me présente",slides:[
+ {t:"title",goal:"Je me présente à l'oral devant la classe."},
+ {t:"memory",time:"8 min",set:"feelings",n:6,h:"Warm-up: Memory 🧠"},
+ {t:"box",time:"5 min",h:"Ce que je dois dire ✅",html:`<ul style="text-align:left;list-style:none;display:flex;flex-direction:column;gap:1.2vh"><li>👋 Hello!</li><li>🏷️ My name is …</li><li>🏫 I am in 6A.</li><li>🎂 I am … years old.</li><li>😀 I am … today.</li><li>👋 Goodbye!</li></ul>`},
+ {t:"box",time:"35 min",h:"🎤 Your turn!",html:`<p class="big">Hello, my name is … I am in 6A. I am … years old. I am … today. Goodbye!</p>`,prof:"Passage individuel. Grille : saluer, nom, classe, âge, humeur, prononciation. Les autres élèves posent une question : How are you? / How old are you?"},
+ {t:"bye",hw:"",next:"Next: Part 2 – How to organise a pancake party! 🥞"}
+]},
+/* ---------- 8 ---------- */
+{n:8,week:W2,ic:"🥞",c:P2,title:"Pancakes and drinks",sub:"Le vocabulaire de la fête",slides:[
+ {t:"title",goal:"Je connais le vocabulaire des pancakes et des boissons."},
+ {t:"box",time:"5 min",h:"Our pancake party 🥞",html:`<p>Qui ? Quand ? Où ? Qu'est-ce qu'il faut ?</p><p class="small">On lit ensemble la fiche « Organisation de la pancake party ».</p>`},
+ {t:"cards",time:"10 min",set:"food",h:"Food and drinks 🥞🧃"},
+ {t:"say",time:"8 min",set:"food"},
+ {t:"wm",time:"7 min",set:"food"},
+ {t:"box",time:"15 min",h:"Quelles phrases faut-il ? 💬",html:`<p>Pendant la fête, qu'allons-nous dire aux invités ?</p><p class="small">Asseyez-vous • Voulez-vous une boisson ? • Voulez-vous un pancake ? • De rien • Oui, s'il vous plaît • Non, merci…</p>`,prof:"Lister les phrases en français au tableau (fiche « pancake party » ou « service »)."},
+ {t:"bye",hw:"Apprendre 6 mots : a pancake, a drink, jam, juice, water, candy"}
+]},
+/* ---------- 9 ---------- */
+{n:9,week:W2,ic:"💬",c:P2,title:"Translate the sentences",sub:"Traduire les phrases de la fête",slides:[
+ {t:"title",goal:"Je sais traduire les phrases utiles pour la fête."},
+ {t:"flash",time:"5 min",set:"food",h:"Warm-up: Flash! ⚡"},
+ {t:"box",time:"15 min",h:"Translator 💻",html:`<p>Avec un traducteur en ligne (Reverso), traduis les phrases de la fiche.</p><p class="small">⚠ Vérifie avec la fiche HELP : le traducteur peut se tromper !</p>`,prof:"Salle informatique ou tablettes. Fiche « pancake party » à compléter."},
+ {t:"pick",time:"10 min",h:"Français → English 🇫🇷➡️🇬🇧",items:[["Asseyez-vous.","Sit down."],["Voulez-vous une boisson ?","Would you like a drink?"],["Voulez-vous un pancake ?","Would you like a pancake?"],["Voulez-vous de la confiture ?","Would you like some jam?"],["Oui, s'il vous plaît.","Yes, please."],["Non, merci.","No, thank you."],["De rien !","You're welcome!"]],opts:["Would you like…?","Yes, please.","No, thank you."]},
+ {t:"say",time:"8 min",set:"phrases"},
+ {t:"memory",time:"10 min",set:"food",n:6},
+ {t:"bye",hw:"Apprendre les phrases de la fiche HELP"}
+]},
+/* ---------- 10 ---------- */
+{n:10,week:W2,ic:"🍽️",c:P2,title:"Let's practise the party!",sub:"Jouer la scène du service",slides:[
+ {t:"title",goal:"Je m'entraîne à animer la pancake party."},
+ {t:"flash",time:"5 min",set:"phrases",h:"Warm-up: Flash! ⚡"},
+ {t:"listen",time:"8 min",set:"phrases"},
+ {t:"box",time:"6 min",h:"The scene 🎭",html:`<p class="big">🧑‍🍳 Hello! Sit down. Would you like a pancake?</p><p class="big">🙋 Yes, please!</p><p class="big">🧑‍🍳 Would you like some jam or some Nutella?</p><p class="big">🙋 Some Nutella, please. Thank you!</p><p class="big">🧑‍🍳 You're welcome!</p>`},
+ {t:"box",time:"25 min",h:"Role play! 🎭",html:`<p>Par deux : un serveur 🧑‍🍳 et un invité 🙋.</p><p>Changez de rôle et de nourriture !</p>`,prof:"Vrais objets (assiettes, verres) pour jouer la scène. Passage de 3 ou 4 binômes devant la classe."},
+ {t:"bye",hw:"Réviser les phrases de la fête",next:"Next: Part 3 – How to write an invitation! ✉️"}
+]},
+/* ---------- 11 ---------- */
+{n:11,week:W3,ic:"📅",c:P3,title:"Days of the week",sub:"Les jours de la semaine",slides:[
+ {t:"title",goal:"Je connais les jours de la semaine."},
+ {t:"box",time:"5 min",h:"Warm-up 🥞",html:`<p class="big">Would you like a pancake? – Yes, please!</p>`},
+ {t:"box",time:"10 min",h:"Song: Days of the week 🎶",html:`<p>Écoute la chanson et lève-toi quand tu entends ton jour préféré !</p><p class="small">Fichier : Séance 1 – Days of the Week Song (mp3)</p>`},
+ {t:"cards",time:"8 min",set:"days",h:"Days of the week 📅"},
+ {t:"say",time:"6 min",set:"days"},
+ {t:"slate",time:"10 min",h:"ARDOISES ! ✍️",qs:[["lundi","Monday"],["mercredi","Wednesday"],["vendredi","Friday"],["dimanche","Sunday"],["What day comes after Monday?","Tuesday"]],prof:"⚠ En anglais, les jours prennent une MAJUSCULE."},
+ {t:"box",time:"10 min",h:"Trace écrite 📒",html:`<p>Monday • Tuesday • Wednesday • Thursday • Friday • Saturday • Sunday</p><p class="small">Les jours s'écrivent avec une majuscule.</p>`},
+ {t:"bye",hw:"Apprendre les jours de la semaine"}
+]},
+/* ---------- 12 ---------- */
+{n:12,week:W3,ic:"🗓️",c:P3,title:"Months of the year",sub:"Les mois de l'année",slides:[
+ {t:"title",goal:"Je connais les mois de l'année."},
+ {t:"flash",time:"5 min",set:"days",h:"Warm-up: Flash! ⚡"},
+ {t:"box",time:"10 min",h:"Song: The Months Chant 🎶",html:`<p>Écoute et répète la chanson.</p><p class="small">Fichier : Séance 2 mois – The Months Chant (mp3)</p>`},
+ {t:"cards",time:"8 min",set:"months",h:"Months of the year 🗓️"},
+ {t:"say",time:"6 min",set:"months"},
+ {t:"box",time:"14 min",h:"Fiche : months 📒",html:`<p>Fiche <b>LESSON months</b> : découpe les mois et colle-les dans l'ordre.</p>`},
+ {t:"slate",time:"7 min",h:"ARDOISES ! When is your birthday? 🎂",qs:[["janvier","January"],["avril","April"],["juillet","July"],["décembre","December"]]},
+ {t:"bye",hw:"Apprendre les mois de l'année"}
+]},
+/* ---------- 13 ---------- */
+{n:13,week:W3,ic:"📆",c:P3,title:"What's the date today?",sub:"Écrire la date en anglais",slides:[
+ {t:"title",goal:"Je sais écrire la date en anglais."},
+ {t:"flash",time:"5 min",set:"months",h:"Warm-up: Flash! ⚡"},
+ {t:"box",time:"10 min",h:"La date en anglais 📌",html:`<p class="big"><b>Tuesday, April 5th</b></p><p>jour, mois, <b>numéro + th</b></p><p class="small">1st (first) • 2nd (second) • 3rd (third) • 4th, 5th, 6th… • 21st • 22nd • 23rd</p><p class="small">On dit : « Tuesday, the fifth of April »</p>`,prof:"Tableau récapitulatif date + affichage couleur du dossier Séance 3."},
+ {t:"pick",time:"10 min",h:"Write the date ✍️",items:[["lundi 3 mars","Monday, March 3rd"],["vendredi 1er mai","Friday, May 1st"],["mardi 5 avril","Tuesday, April 5th"],["mercredi 22 juin","Wednesday, June 22nd"]],opts:["1st","2nd","3rd","…th"]},
+ {t:"box",time:"5 min",h:"What's the date today? 📅",html:`<p class="big">Today is …</p><p>Un élève écrit la date du jour au tableau, en anglais.</p>`},
+ {t:"box",time:"15 min",h:"Fiche : date 📒",html:`<p>Fiche <b>LESSON date</b> : colle et complète.</p>`},
+ {t:"bye",hw:"Savoir écrire la date du jour en anglais"}
+]},
+/* ---------- 14 ---------- */
+{n:14,week:W3,ic:"✉️",c:P3,title:"Write the invitation",sub:"La carte d'invitation",slides:[
+ {t:"title",goal:"J'écris l'invitation à la pancake party."},
+ {t:"slate",time:"6 min",h:"Warm-up: the date 📅",qs:[["mardi 5 avril","Tuesday, April 5th"],["de 15h à 16h","from 3:00 pm to 4:00 pm"]]},
+ {t:"box",time:"8 min",h:"Dans une invitation, il faut… ✅",html:`<ul style="text-align:left;list-style:none;display:flex;flex-direction:column;gap:1vh"><li>👋 une phrase d'ouverture : <b>Hi everyone!</b></li><li>🥞 <b>You are invited to a Pancake Party!</b></li><li>📅 la date et 🕒 l'heure</li><li>📍 le lieu : <b>Room …</b></li><li>👋 une formule de fin : <b>See you soon!</b></li><li>✍️ la signature</li></ul>`},
+ {t:"box",time:"6 min",h:"Model ✉️",html:`<div class="letter" style="border-left-color:var(--c)">Hi everyone!<br>You are invited to a <b>Pancake Party</b>! 🥞<br>Tuesday, April 5th <span class="small">(exemple)</span><br>From 3:00 pm to 4:00 pm<br>Room ……<br>See you soon!<br>The 6A pupils</div>`,prof:"La date, l'heure et la salle sont des exemples : les élèves les complèteront quand elles seront connues."},
+ {t:"box",time:"30 min",h:"Your turn! 🎨",html:`<p>Écris ta carte d'invitation au propre, puis décore-la.</p><p class="small">Aide : fiche HELP et carte d'invitation.</p>`},
+ {t:"bye",hw:"",next:"Let's have a pancake party! 🥞🎉"}
+]}
+];
+
+/* ================= MOTEUR ================= */
+const stage=document.getElementById('stage');
+let S=null,cur=0;
+const pic=(v,size)=>v.e?v.e:`<span class="frpic" style="font-size:${size||3}vh">${v.fr}</span>`;
+const withPic=set=>set.filter(v=>v.e);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+let voice=null;
+function loadVoice(){voice=(()=>{const vs=speechSynthesis.getVoices();const en=vs.filter(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith("en"));
+  const pref=["Serena","Kate","Stephanie","Martha","Google UK English Female","Libby","Sonia","Hazel","Susan","Maisie","Samantha","Karen","Moira","Tessa","Aria","Jenny","Zira","Google US English"];
+  const male=/(Daniel|Arthur|Oliver|Ryan|George|Thomas|Alex|Fred|Rishi|Aaron|Guy|David|Mark|James|Male)/i;
+  for(const n of pref){const f=en.find(v=>v.name.includes(n));if(f)return f}
+  return en.find(v=>/female|woman/i.test(v.name))||en.find(v=>v.lang.replace("_","-")==="en-GB"&&!male.test(v.name))||en.find(v=>!male.test(v.name))||en[0]||null})()}
+if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t,rate=.85){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\w\s',.!?-]/g,""));u.lang="en-GB";if(voice)u.voice=voice;u.rate=rate*.92;u.pitch=1.1;speechSynthesis.speak(u)}
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}
+function rev(el){el.querySelectorAll('.answer,.a').forEach(a=>a.classList.toggle('show'))}
+function darkOn(txt){const d=document.getElementById('dark');document.getElementById('darkTxt').innerHTML=txt||"🙈 Close your eyes!";d.classList.add('show');d.onclick=()=>d.classList.remove('show')}
+
+function home(){
+  S=null;speechSynthesis&&speechSynthesis.cancel();
+  stage.className="menu";stage.style.removeProperty('--c');
+  document.getElementById('count').textContent="";document.getElementById('nav').style.display="none";
+  const weeks={};SESS.forEach(s=>(weeks[s.week]=weeks[s.week]||[]).push(s));
+  stage.innerHTML=`<h1 style="color:#d97706">🥞 Chapter 3 : Pancake party! 🥞</h1>
+  <p class="small">6A • Period 3 • 14 séances • choisis la séance du jour</p>
+  <div class="btns"><button class="alt" onclick="window.open('entrainement.html','_blank')">🏋️ Tous les entraînements</button></div>
+  <div class="weeks">${Object.entries(weeks).map(([w,ss])=>`<div class="week"><h3>${w}</h3>${ss.map(s=>`<div class="sess" onclick="open_(${s.n-1})"><span class="ic">${s.ic}</span><div><b>Séance ${s.n} – ${s.title}</b><span>${s.sub}</span></div></div>`).join('')}</div>`).join('')}</div>`;
+}
+function open_(i){document.getElementById('nav').style.display="";S=SESS[i];cur=0;stage.className="";stage.style.setProperty('--c',S.c);draw()}
+function go(d){if(!S)return;const n=cur+d;if(n<0||n>=S.slides.length)return;cur=n;draw()}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);
+  if(e.key==='Escape')document.getElementById('dark').classList.remove('show');
+});
+
+function head(sl){return `<span class="tag">Séance ${S.n}</span>${sl.time?`<span class="time">⏱ ${sl.time}</span>`:''}`}
+function draw(){
+  speechSynthesis&&speechSynthesis.cancel();
+  const sl=S.slides[cur];
+  document.getElementById('count').textContent=`Séance ${S.n} • ${cur+1} / ${S.slides.length}`;
+  stage.innerHTML=head(sl)+(R[sl.t]||R.box)(sl);
+  if(sl.t==="flash")flashNext(true);
+  if(sl.t==="wm")wmNew();
+  if(sl.t==="listen")lfNew();
+  if(sl.t==="say")sayNew(true);
+  if(sl.t==="memory")memNew();
+  if(sl.t==="where")whereNew();
+}
+
+/* ---- types de diapos ---- */
+const R={
+ title:sl=>`<div class="emoji">${S.ic}</div><h1>SÉANCE ${S.n}</h1><h3>${S.title}</h3><p class="small">${S.sub}</p><div class="goal">🎯 ${sl.goal}</div><div class="btns"><button class="ghost" onclick="window.open('entrainement.html#s'+S.n,'_blank')">🏋️ Entraînement de la séance</button></div>`,
+ box:sl=>`<h2>${sl.h}</h2><div class="box">${sl.html}</div>${sl.prof?`<div class="prof">Prof : ${sl.prof}</div>`:''}`,
+ film:sl=>`<h2>🎬 Let's watch!</h2><div class="film"><div class="clap">🎞️</div><div class="box"><div class="ep">Épisode ${sl.ep}</div><p class="big">${sl.from} ➡️ ${sl.to}</p></div></div><div class="goal">👀 ${sl.task}</div><div class="prof">Prof : compléter le glossaire après le visionnage.</div>`,
+ cards:sl=>{const set=SETS[sl.set];const cols=set.length>8?(set.length>12?7:6):4;
+   return `<h2>${sl.h}</h2><div class="fcgrid" style="grid-template-columns:repeat(${cols},1fr)">${set.map(v=>`<div class="card" onclick="say('${esc(v.w)}')" style="cursor:pointer"><div class="e">${pic(v,3.2)}</div><div class="w">${v.w}</div></div>`).join('')}</div><p class="small">🔊 Clique sur une carte pour l'entendre.${set.some(v=>!v.e)?" Cadre violet = le mot en français : les élèves disent le mot anglais.":""}</p>${sl.prof?`<div class="prof">Prof : ${sl.prof}</div>`:''}`},
+ flash:sl=>`<h2>${sl.h||"Flash! ⚡"}</h2><div class="card" style="min-width:40vw;min-height:42vh"><div class="e" id="flE" style="font-size:22vh"></div><div class="w answer" id="flW" style="font-size:5.5vh"></div></div>
+   <div class="btns"><button class="alt" onclick="document.getElementById('flW').classList.add('show');say(FL[fi].w)">Réponse 🔊</button><button onclick="flashNext()">Carte suivante ▶</button></div>`,
+ wm:sl=>`<h2>${sl.h||"What's missing? 🙈"}</h2><div class="grid6" id="wmG"></div>
+   <div class="btns"><button class="warn" onclick="wmHide(1)">🙈 Close your eyes! (1)</button><button class="warn" onclick="wmHide(2)">🙈 Close your eyes! (2)</button><button class="alt" onclick="wmAns()">Réponse</button><button class="ghost" onclick="wmNew()">↺</button></div><p class="answer big" id="wmA"></p>`,
+ say:sl=>`<h2>🗣️ Say it!</h2><div class="card" style="min-width:40vw;min-height:40vh"><div class="e" id="syE" style="font-size:20vh"></div><div class="w answer" id="syW" style="font-size:5.5vh"></div></div>
+   <div class="btns"><button class="alt" onclick="document.getElementById('syW').classList.add('show');say(SY[si].w)">🔊 Écouter le modèle</button><button class="ghost" onclick="say(SY[si].w,.55)">🐢 Lentement</button><button onclick="sayNew()">Suivant ▶</button></div>
+   <div class="prof">Prof : un élève dit le mot, on écoute le modèle, toute la classe répète.</div>`,
+ listen:sl=>`<h2>👂 Listen and find!</h2><div class="btns"><button class="alt" style="font-size:3.8vh" onclick="say(LF.w)">🔊 Listen!</button><button class="ghost" onclick="say(LF.w,.55)">🐢</button><button onclick="lfNew()">Suivant ▶</button></div><div class="choices" id="lfC"></div><p class="answer big" id="lfA"></p>`,
+ memory:sl=>`<h2>${sl.h||"🧠 Memory"}</h2><div class="memo" id="mem"></div><p class="small">Par team, à tour de rôle : lis le mot à voix haute quand tu le retournes !</p>`,
+ slate:sl=>`<h2>${sl.h}</h2><ol class="q">${sl.qs.map((q,i)=>`<li onclick="rev(this);say('${esc(q[1])}')"><span class="n">${i+1}</span>${q[0]} <span class="answer">→ ${q[1]}</span></li>`).join('')}</ol><div class="prof">${sl.prof?`Prof : ${sl.prof}`:"« Slates up! » puis clic sur la ligne pour la réponse."}</div>`,
+ rule:sl=>`<h2>Pronouns: he, she, it or they? 📌</h2><div class="box" style="display:grid;grid-template-columns:repeat(2,minmax(30vw,auto));gap:2vh 4vw;text-align:left">
+   <p>👦 <b>he</b> → for a boy<br><span class="small">Jack is hiding. → <b>He</b> is hiding.</span></p>
+   <p>👧 <b>she</b> → for a girl<br><span class="small">Sally is clapping. → <b>She</b> is clapping.</span></p>
+   <p>🌕 <b>it</b> → for a thing (or an animal)<br><span class="small">The moon is shining. → <b>It</b> is shining.</span></p>
+   <p>👻👻 <b>they</b> → for two or more<br><span class="small">The monsters are playing music. → <b>They</b> are playing music.</span></p></div>`,
+ pick:sl=>`<h2>${sl.h}</h2><ol class="q">${sl.items.map((q,i)=>`<li onclick="rev(this);say('${esc(q[1])}')"><span class="n">${i+1}</span>${q[0]} <span class="answer">→ ${q[1]}</span></li>`).join('')}</ol><p class="small">${sl.opts.join(" • ")}</p><div class="prof">Prof : les élèves répondent à l'oral ou sur l'ardoise, puis clic sur la ligne pour la réponse.</div>`,
+ tf:sl=>`<h2>${sl.h}</h2><div class="tf">${sl.items.map(q=>`<div class="s" onclick="this.nextElementSibling.classList.toggle('show')">${q[0]}</div><div class="a">${q[1]}</div>`).join('')}</div>${sl.prof?`<div class="prof">Prof : ${sl.prof}</div>`:''}`,
+ preps:sl=>`<h2>${sl.h||"Prepositions 📦"}</h2><div class="prep">${PREPS.map(p=>`<div class="card" onclick="say('${p.w}')" style="cursor:pointer">${miniScene(p.k)}<div class="w">${p.w}</div><div class="small">${p.fr}</div></div>`).join('')}</div><p class="small">🔊 Clique pour entendre.</p>`,
+ where:sl=>`<h2 id="whH">Where is it? 👀</h2><div class="scene" id="scene"></div>
+   <div class="btns"><button class="alt" onclick="whereAns()">Réponse 🔊</button><button onclick="whereNew()">Suivant ▶</button></div><p class="answer big" id="whA"></p>
+   <div class="prof">Prof : « Where is the monster? » → « It's under the box! »</div>`,
+ letter:sl=>`<h2>✉️ Dear Santa…</h2><div class="letter">Dear Santa,<br>My name is <u>&nbsp;</u>.<br>I am <u>&nbsp;</u> years old.<br>I live in <u>&nbsp;</u>.<br><b>I would like</b> a <u>&nbsp;</u> and a <u>&nbsp;</u>, please.<br>Thank you, Santa! 🎅<br>Love, <u>&nbsp;</u></div><div class="prof">Prof : modèle à recopier et compléter, décoré pour l'affichage. Aide : fiches toys et xmas.</div>`,
+ bye:sl=>`<h2>Goodbye everybody! 👋</h2>${sl.hw?`<div class="box"><p>📝 Homework : ${sl.hw}</p></div>`:''}${sl.next?`<p class="big" style="color:var(--c)">${sl.next}</p>`:''}<div class="btns"><button class="alt" onclick="window.open('entrainement.html#s'+S.n,'_blank')">🏋️ Entraînement – Séance ${S.n}</button><button class="ghost" onclick="home()">🏠 Menu des séances</button></div>`
+};
+
+/* ---- Flash ---- */
+let FL=[],fi=0;
+function flashNext(reset){const sl=S.slides[cur];if(reset||fi>=FL.length-1){FL=shuffle(SETS[sl.set]);fi=0}else fi++;
+  document.getElementById('flE').innerHTML=pic(FL[fi],6);const w=document.getElementById('flW');w.textContent=FL[fi].w;w.classList.remove('show')}
+/* ---- What's missing ---- */
+let WM=[],WG=[];
+function wmNew(){WM=shuffle(withPic(SETS[S.slides[cur].set])).slice(0,6);WG=[];wmDraw();document.getElementById('wmA').classList.remove('show')}
+function wmDraw(){document.getElementById('wmG').innerHTML=WM.map((v,i)=>`<div class="card ${WG.includes(i)?'gap':''}"><div class="e">${v.e}</div><div class="w">${v.w}</div></div>`).join('')}
+function wmHide(n){WG=shuffle([0,1,2,3,4,5]).slice(0,n);darkOn();wmDraw();const a=document.getElementById('wmA');a.textContent=WG.map(i=>WM[i].w).join(" and ")+(WG.length>1?" are":" is")+" missing!";a.classList.remove('show')}
+function wmAns(){const a=document.getElementById('wmA');a.classList.add('show');say(a.textContent)}
+/* ---- Say it ---- */
+let SY=[],si=0;
+function sayNew(reset){if(reset||si>=SY.length-1){SY=shuffle(SETS[S.slides[cur].set]);si=0}else si++;
+  document.getElementById('syE').innerHTML=pic(SY[si],6);const w=document.getElementById('syW');w.textContent=SY[si].w;w.classList.remove('show')}
+/* ---- Listen and find ---- */
+let LF=null;
+function lfNew(){const set=withPic(SETS[S.slides[cur].set]);LF=set[Math.random()*set.length|0];
+  const ch=shuffle([LF,...shuffle(set.filter(x=>x!==LF)).slice(0,3)]);
+  document.getElementById('lfC').innerHTML=ch.map(x=>`<div class="choice" onclick="this.classList.add(${x===LF}?'ok':'ko');if(${x===LF})document.getElementById('lfA').classList.add('show')"><span class="e">${x.e}</span></div>`).join('');
+  const a=document.getElementById('lfA');a.textContent=LF.w;a.classList.remove('show');setTimeout(()=>say(LF.w),350)}
+/* ---- Memory ---- */
+let mF=null,mL=false,mFound=0,mN=0;
+function memNew(){const sl=S.slides[cur];const set=shuffle(withPic(SETS[sl.set])).filter((v,i,a)=>a.findIndex(x=>x.w===v.w)===i).slice(0,sl.n||6);mN=set.length;
+  const cards=shuffle(set.flatMap((v,i)=>[{k:i,h:`<span class="e">${v.e}</span>`,w:v.w},{k:i,h:v.w,w:v.w}]));mF=null;mL=false;mFound=0;
+  const m=document.getElementById('mem');m.style.gridTemplateColumns=`repeat(${mN*2>12?8:6},1fr)`;
+  m.innerHTML=cards.map(c=>`<div class="mc" data-k="${c.k}" data-w="${c.w.replace(/"/g,'&quot;')}" onclick="flip(this)"><div class="in"><div class="f">?</div><div class="b">${c.h}</div></div></div>`).join('')}
+function flip(el){if(mL||el.classList.contains('flip')||el.classList.contains('done'))return;el.classList.add('flip');
+  if(!mF){mF=el;return}
+  if(mF.dataset.k===el.dataset.k){const a=mF;mF=null;say(el.dataset.w);setTimeout(()=>{a.classList.add('done');el.classList.add('done');mFound++;if(mFound===mN)setTimeout(()=>{darkOn("🎉 Well done!");say("Well done!")},600)},400)}
+  else{mL=true;const a=mF;mF=null;setTimeout(()=>{a.classList.remove('flip');el.classList.remove('flip');mL=false},1200)}}
+/* ---- Prépositions ---- */
+const PREPS=[{k:"in",w:"in",fr:"dans"},{k:"on",w:"on",fr:"sur"},{k:"under",w:"under",fr:"sous"},{k:"behind",w:"behind",fr:"derrière"},{k:"next",w:"next to",fr:"à côté de"},{k:"front",w:"in front of",fr:"devant"},{k:"between",w:"between",fr:"entre"}];
+/* positions en % : [x,y,taille relative, zIndex] du monstre par rapport à la boîte centrée (50,55) */
+const POS={in:[50,60,.55,3],on:[50,22,.8,3],under:[50,92,.6,3],behind:[58,42,.8,1],next:[78,58,.8,3],front:[46,70,1.05,4],between:[50,58,.8,3]};
+function miniScene(k){const p=POS[k];const two=k==="between";
+  return `<div style="position:relative;width:12vw;height:10vh;margin:0 auto">${two?`<span style="position:absolute;left:18%;top:55%;transform:translate(-50%,-50%);font-size:4.5vh">📦</span><span style="position:absolute;left:82%;top:55%;transform:translate(-50%,-50%);font-size:4.5vh">📦</span>`:`<span style="position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-size:5.5vh;z-index:2">${k==="in"?"🗑️":"📦"}</span>`}<span style="position:absolute;left:${p[0]}%;top:${p[1]}%;transform:translate(-50%,-50%);font-size:${3.6*p[2]}vh;z-index:${p[3]};${k==="behind"?"filter:brightness(.8);":""}">👻</span></div>`}
+const MONS=[{e:"👹",w:"the monster"},{e:"👻",w:"the ghost"},{e:"🦇",w:"the bat"},{e:"🕷️",w:"the spider"},{e:"🎃",w:"the jack-o'-lantern"},{e:"🐈‍⬛",w:"the cat"}];
+const OBJS=[{e:"📦",w:"the box"},{e:"🪑",w:"the chair"},{e:"🎁",w:"the present"}];
+let WH=null;
+function whereNew(){const p=PREPS[Math.random()*PREPS.length|0];const m=MONS[Math.random()*MONS.length|0];const o=OBJS[Math.random()*OBJS.length|0];
+  if(WH&&WH.p===p&&PREPS.length>1)return whereNew();
+  WH={p,m,o};const q=POS[p.k];const sc=document.getElementById('scene');
+  const objs=p.k==="between"?`<span class="obj" style="left:28%;top:55%">${o.e}</span><span class="obj" style="left:72%;top:55%">${o.e}</span>`
+    :`<span class="obj" style="left:50%;top:55%;z-index:2">${p.k==="in"?"🗑️":o.e}</span>`;
+  const top=p.k==="under"?86:q[1];
+  sc.innerHTML=`<div class="floor"></div>${objs}<span class="mon" style="left:${p.k==="next"?74:q[0]}%;top:${top}%;font-size:${9*q[2]}vh;z-index:${q[3]};${p.k==="behind"?"filter:brightness(.75);":""}">${m.e}</span>`;
+  const objW=p.k==="in"?"the bin":(p.k==="between"?"the two "+plural(o.w.replace("the ","")):o.w);
+  const a=document.getElementById('whA');a.textContent=`${cap(m.w)} is ${p.w} ${objW}.`;a.classList.remove('show');
+  document.getElementById('whH').textContent=`Where is ${m.w}? ${m.e}`;
+  document.querySelector('.prof').textContent=`Prof : « Where is ${m.w}? » → les élèves répondent : « It's ${p.w} … ! »`}
+function plural(w){return w.endsWith("x")?w+"es":w+"s"}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function whereAns(){const a=document.getElementById('whA');a.classList.add('show');say(a.textContent)}
+
+home();
+</script>
+</body>
+</html>
