@@ -81,6 +81,14 @@
   .dark{position:fixed;inset:0;background:#0f172a;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:3vh;z-index:50;cursor:pointer}
   .dark.show{display:flex}
   .dark p{font-size:9vh}
+  .cahier{--lh:4.6vh;position:relative;background:#fff;background-image:repeating-linear-gradient(transparent 0,transparent calc(var(--lh) - 1.5px),#93c5fd calc(var(--lh) - 1.5px),#93c5fd var(--lh));background-position:0 var(--off,-1.15vh);border-radius:1.5vh;box-shadow:0 .8vh 0 rgba(0,0,0,.08);width:min(78vw,120vh);padding:var(--lh) 3vw var(--lh) 9vw;text-align:left}
+  .cahier::before{content:"";position:absolute;left:7vw;top:0;bottom:0;border-left:.35vh solid #f87171}
+  .cahier p{font-size:3.1vh;line-height:var(--lh);height:var(--lh);margin:0;padding:0;white-space:nowrap}
+  .cahier .cdate{text-align:center;color:#1d4ed8;text-decoration:underline;text-decoration-thickness:.25vh;text-underline-offset:.35vh;font-size:3.3vh;margin-left:-6vw}
+  .cahier .clesson{text-align:center;color:#dc2626;font-weight:bold;font-size:3.4vh;margin:0 0 0 -6vw}
+  .cahier .cols{display:grid;column-gap:2vw;font-size:3.1vh}
+  .cahier .cols p{font-size:inherit}
+
   nav{position:fixed;bottom:1.8vh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:1.6vw;z-index:40}
   nav button{font-size:2.3vh;padding:.8vh 1.5vw;background:#1f2a44cc}
   #count{font-size:2.3vh;color:var(--muted);min-width:8vw;text-align:center}
@@ -157,7 +165,7 @@ const SESS=[
  {t:"box",time:"8 min",h:"What's your name? 🏷️",html:`<p class="big">— What's your name?</p><p class="big">— <b>My name is</b> Tom.</p><p>&nbsp;</p><p class="big">— What class are you in? 🏫</p><p class="big">— <b>I am in</b> 6A.</p>`,prof:"Faire répéter en chœur, puis par rangée, puis chaque élève."},
  {t:"box",time:"10 min",h:"Chain game 🔗",html:`<p>A : « My name is Lina. <b>What's your name?</b> »</p><p>B : « My name is Adam. <b>What's your name?</b> » …</p><p>Puis même chose avec : « I am in 6A. <b>What class are you in?</b> »</p>`,prof:"Faire passer une balle : celui qui l'attrape répond puis pose la question au suivant."},
  {t:"slate",time:"8 min",h:"ARDOISES ! ✍️ Translate",qs:[["Comment tu t'appelles ?","What's your name?"],["Je m'appelle …","My name is …"],["En quelle classe es-tu ?","What class are you in?"],["Je suis en 6A.","I am in 6A."]],prof:"Les mots restent au tableau. « Slates up! » puis clic pour la réponse."},
- {t:"box",time:"10 min",h:"Trace écrite 📒",html:`<p>Date + <b>CHAPTER 3 : PANCAKE PARTY!</b></p><p>Lesson 1 : What's your name? → My name is …</p><p>What class are you in? → I am in 6A.</p>`},
+ {t:"trace",time:"10 min",n:1,title:"What's your name?",fiche:"",body:`<p>— What's your name?</p><p>— <b>My name is</b> Tom.</p><p>&nbsp;</p><p>— What class are you in?</p><p>— <b>I am in</b> 6A.</p>`},
  {t:"bye",hw:"Savoir dire mon nom et ma classe en anglais"}
 ]},
 /* ---------- 2 ---------- */
@@ -168,7 +176,7 @@ const SESS=[
  {t:"say",time:"8 min",set:"feelings"},
  {t:"box",time:"5 min",h:"La phrase 📌",html:`<p class="big">— <b>How are you?</b></p><p class="big">— <b>I am</b> happy. 😀 &nbsp; — <b>I am</b> tired. 😴</p><p class="small">Étiquettes au tableau : How • are • you • ? &nbsp;/&nbsp; I • am</p>`,prof:"Remettre les étiquettes dans l'ordre avec les élèves."},
  {t:"wm",time:"7 min",set:"feelings"},
- {t:"box",time:"12 min",h:"Trace écrite 📒",html:`<p>Lesson 2 : How are you?</p><p>Fiche leçon <b>flashcards feelings</b> : colle et complète.</p>`},
+ {t:"trace",time:"12 min",n:2,title:"How are you?",fiche:"flashcards feelings",body:`<p>— How are you?</p><p>— <b>I am</b> happy.</p><div class="cols" style="grid-template-columns:repeat(3,1fr)"><p>😀 happy</p><p>🙂 fine</p><p>😐 so-so</p><p>😢 sad</p><p>😴 tired</p><p>😠 angry</p><p>😋 hungry</p><p>🥤 thirsty</p><p>🥵 hot</p><p>🥶 cold</p><p>🤒 sick</p><p>😍 in love</p></div>`},
  {t:"bye",hw:"Apprendre 6 humeurs (happy, sad, tired, angry, hungry, fine)"}
 ]},
 /* ---------- 3 ---------- */
@@ -189,7 +197,7 @@ const SESS=[
  {t:"say",time:"8 min",set:"numbers"},
  {t:"box",time:"5 min",h:"Count! 🗣️",html:`<p class="big">One, two, three… twenty!</p><p>On compte en rond : chacun dit un nombre. Puis à l'envers : twenty, nineteen…</p><p class="small">⚠ thirteen (13) / thirty (30) : bien insister sur <b>-teen</b>.</p>`},
  {t:"wm",time:"7 min",set:"numbers"},
- {t:"box",time:"12 min",h:"Trace écrite 📒",html:`<p>Fiche <b>LECON how old are you</b> : partie « Rappel : Numbers ».</p>`},
+ {t:"trace",time:"12 min",n:3,title:"How old are you?",fiche:"LECON how old are you",body:`<p>— How old are you?</p><p>— <b>I am</b> eleven <b>(years old)</b>.</p><div class="cols" style="grid-template-columns:repeat(4,1fr);font-size:2.6vh"><p>1 one</p><p>2 two</p><p>3 three</p><p>4 four</p><p>5 five</p><p>6 six</p><p>7 seven</p><p>8 eight</p><p>9 nine</p><p>10 ten</p><p>11 eleven</p><p>12 twelve</p><p>13 thirteen</p><p>14 fourteen</p><p>15 fifteen</p><p>16 sixteen</p><p>17 seventeen</p><p>18 eighteen</p><p>19 nineteen</p><p>20 twenty</p></div>`},
  {t:"bye",hw:"Apprendre les nombres de 1 à 20"}
 ]},
 /* ---------- 5 ---------- */
@@ -210,7 +218,8 @@ const SESS=[
  {t:"box",time:"8 min",h:"ID card 🪪",html:`<div style="display:flex;gap:3vw;justify-content:center;flex-wrap:wrap;text-align:left"><div><p><b>ID CARD</b></p><p>First name : Jeremy</p><p>Class : 3B</p><p>Age : 14</p><p>Today : tired 😴</p></div><div><p>Hello, <b>my name is</b> Jeremy.</p><p><b>I am in</b> 3B.</p><p><b>I am</b> fourteen <b>years old</b>.</p><p><b>I am</b> tired today.</p></div></div>`},
  {t:"box",time:"6 min",h:"His or her? 👦👧",html:`<p class="big">👦 What's <b>his</b> name? → <b>His</b> name is Ben.</p><p class="big">👧 What's <b>her</b> name? → <b>Her</b> name is Jenny.</p><p class="small">his = son (à lui) • her = son (à elle)</p>`},
  {t:"pick",time:"8 min",h:"His or her? 🤔",items:[["👦 What's … name? (Tom)","His name is Tom."],["👧 What's … name? (Lina)","Her name is Lina."],["👧 What's … name? (Sara)","Her name is Sara."],["👦 What's … name? (Adam)","His name is Adam."]],opts:["his","her"]},
- {t:"box",time:"17 min",h:"Your turn! ✍️",html:`<p>Fiche <b>introduce yourself step 1</b> : complète ta carte d'identité,</p><p>puis présente-toi comme Jeremy.</p><p class="big">Hello, my name is … I am in … I am … years old. I am … today.</p>`,prof:"Les élèves s'entraînent par deux à l'oral pour l'évaluation."},
+ {t:"trace",time:"5 min",n:4,title:"Introduce yourself",fiche:"LECON my / her / his name is",body:`<p>Hello, <b>my name is</b> Jeremy.</p><p><b>I am in</b> 3B.</p><p><b>I am</b> fourteen <b>years old</b>.</p><p><b>I am</b> tired today.</p><p>&nbsp;</p><p>👦 What's <b>his</b> name? — <b>His</b> name is Ben.</p><p>👧 What's <b>her</b> name? — <b>Her</b> name is Jenny.</p>`},
+ {t:"box",time:"12 min",h:"Your turn! ✍️",html:`<p>Fiche <b>introduce yourself step 1</b> : complète ta carte d'identité,</p><p>puis présente-toi comme Jeremy.</p><p class="big">Hello, my name is … I am in … I am … years old. I am … today.</p>`,prof:"Les élèves s'entraînent par deux à l'oral pour l'évaluation."},
  {t:"bye",hw:"Apprendre ma présentation par cœur",next:"Next time: évaluation orale ! 🎤"}
 ]},
 /* ---------- 7 ---------- */
@@ -238,7 +247,7 @@ const SESS=[
  {t:"box",time:"15 min",h:"Translator 💻",html:`<p>Avec un traducteur en ligne (Reverso), traduis les phrases de la fiche.</p><p class="small">⚠ Vérifie avec la fiche HELP : le traducteur peut se tromper !</p>`,prof:"Salle informatique ou tablettes. Fiche « pancake party » à compléter."},
  {t:"pick",time:"10 min",h:"Français → English 🇫🇷➡️🇬🇧",items:[["Asseyez-vous.","Sit down."],["Voulez-vous une boisson ?","Would you like a drink?"],["Voulez-vous un pancake ?","Would you like a pancake?"],["Voulez-vous de la confiture ?","Would you like some jam?"],["Oui, s'il vous plaît.","Yes, please."],["Non, merci.","No, thank you."],["De rien !","You're welcome!"]],opts:["Would you like…?","Yes, please.","No, thank you."]},
  {t:"say",time:"8 min",set:"phrases"},
- {t:"memory",time:"10 min",set:"food",n:6},
+ {t:"trace",time:"10 min",n:5,title:"At the pancake party",fiche:"HELP",body:`<div class="cols" style="grid-template-columns:1fr 1fr;font-size:2.7vh"><p>Sit down.</p><p>Asseyez-vous.</p><p>Would you like a drink?</p><p>Voulez-vous une boisson ?</p><p>Would you like a pancake?</p><p>Voulez-vous un pancake ?</p><p>Would you like some jam?</p><p>Voulez-vous de la confiture ?</p><p>Yes, please.</p><p>Oui, s'il vous plaît.</p><p>No, thank you.</p><p>Non, merci.</p><p>You're welcome!</p><p>De rien !</p><p>Can I have …, please?</p><p>Puis-je avoir …, s'il vous plaît ?</p></div>`},
  {t:"bye",hw:"Apprendre les phrases de la fiche HELP"}
 ]},
 /* ---------- 10 ---------- */
@@ -258,7 +267,7 @@ const SESS=[
  {t:"cards",time:"8 min",set:"days",h:"Days of the week 📅"},
  {t:"say",time:"6 min",set:"days"},
  {t:"slate",time:"10 min",h:"ARDOISES ! ✍️",qs:[["lundi","Monday"],["mercredi","Wednesday"],["vendredi","Friday"],["dimanche","Sunday"],["What day comes after Monday?","Tuesday"]],prof:"⚠ En anglais, les jours prennent une MAJUSCULE."},
- {t:"box",time:"10 min",h:"Trace écrite 📒",html:`<p>Monday • Tuesday • Wednesday • Thursday • Friday • Saturday • Sunday</p><p class="small">Les jours s'écrivent avec une majuscule.</p>`},
+ {t:"trace",time:"10 min",n:6,title:"Days of the week",fiche:"",body:`<p>Monday • Tuesday • Wednesday • Thursday</p><p>Friday • Saturday • Sunday</p><p>&nbsp;</p><p>⚠ En anglais, les jours prennent une <b>majuscule</b>.</p>`},
  {t:"bye",hw:"Apprendre les jours de la semaine"}
 ]},
 /* ---------- 12 ---------- */
@@ -268,7 +277,7 @@ const SESS=[
  {t:"box",time:"10 min",h:"Song: The Months Chant 🎶",html:`<p>Écoute et répète la chanson.</p><p class="small">Fichier : Séance 2 mois – The Months Chant (mp3)</p>`},
  {t:"cards",time:"8 min",set:"months",h:"Months of the year 🗓️"},
  {t:"say",time:"6 min",set:"months"},
- {t:"box",time:"14 min",h:"Fiche : months 📒",html:`<p>Fiche <b>LESSON months</b> : découpe les mois et colle-les dans l'ordre.</p>`},
+ {t:"trace",time:"14 min",n:7,title:"Months of the year",fiche:"LESSON months (découpe et colle les mois dans l'ordre)",body:`<div class="cols" style="grid-template-columns:repeat(3,1fr)"><p>1 January</p><p>2 February</p><p>3 March</p><p>4 April</p><p>5 May</p><p>6 June</p><p>7 July</p><p>8 August</p><p>9 September</p><p>10 October</p><p>11 November</p><p>12 December</p></div><p>⚠ Les mois prennent aussi une <b>majuscule</b>.</p>`},
  {t:"slate",time:"7 min",h:"ARDOISES ! When is your birthday? 🎂",qs:[["janvier","January"],["avril","April"],["juillet","July"],["décembre","December"]]},
  {t:"bye",hw:"Apprendre les mois de l'année"}
 ]},
@@ -279,7 +288,7 @@ const SESS=[
  {t:"box",time:"10 min",h:"La date en anglais 📌",html:`<p class="big"><b>Tuesday, April 5th</b></p><p>jour, mois, <b>numéro + th</b></p><p class="small">1st (first) • 2nd (second) • 3rd (third) • 4th, 5th, 6th… • 21st • 22nd • 23rd</p><p class="small">On dit : « Tuesday, the fifth of April »</p>`,prof:"Tableau récapitulatif date + affichage couleur du dossier Séance 3."},
  {t:"pick",time:"10 min",h:"Write the date ✍️",items:[["lundi 3 mars","Monday, March 3rd"],["vendredi 1er mai","Friday, May 1st"],["mardi 5 avril","Tuesday, April 5th"],["mercredi 22 juin","Wednesday, June 22nd"]],opts:["1st","2nd","3rd","…th"]},
  {t:"box",time:"5 min",h:"What's the date today? 📅",html:`<p class="big">Today is …</p><p>Un élève écrit la date du jour au tableau, en anglais.</p>`},
- {t:"box",time:"15 min",h:"Fiche : date 📒",html:`<p>Fiche <b>LESSON date</b> : colle et complète.</p>`},
+ {t:"trace",time:"15 min",n:8,title:"What's the date today?",fiche:"LESSON date",body:`<p>Today is <b>Tuesday, April 5th</b>.</p><p>→ le jour, le mois, puis le numéro + <b>st, nd, rd</b> ou <b>th</b>.</p><p>1<b>st</b> first • 2<b>nd</b> second • 3<b>rd</b> third • 4<b>th</b> fourth • 5<b>th</b> fifth…</p><p>21<b>st</b> • 22<b>nd</b> • 23<b>rd</b> • 31<b>st</b></p>`},
  {t:"bye",hw:"Savoir écrire la date du jour en anglais"}
 ]},
 /* ---------- 14 ---------- */
@@ -312,6 +321,8 @@ function fs(){if(!document.fullscreenElement)document.documentElement.requestFul
 function rev(el){el.querySelectorAll('.answer,.a').forEach(a=>a.classList.toggle('show'))}
 function darkOn(txt){const d=document.getElementById('dark');document.getElementById('darkTxt').innerHTML=txt||"🙈 Close your eyes!";d.classList.add('show');d.onclick=()=>d.classList.remove('show')}
 
+function todayEN(){const d=new Date(),n=d.getDate(),s=(n%10==1&&n!=11)?"st":(n%10==2&&n!=12)?"nd":(n%10==3&&n!=13)?"rd":"th";
+  return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+n+s}
 function home(){
   S=null;speechSynthesis&&speechSynthesis.cancel();
   stage.className="menu";stage.style.removeProperty('--c');
@@ -348,6 +359,7 @@ function draw(){
 /* ---- types de diapos ---- */
 const R={
  title:sl=>`<div class="emoji">${S.ic}</div><h1>SÉANCE ${S.n}</h1><h3>${S.title}</h3><p class="small">${S.sub}</p><div class="goal">🎯 ${sl.goal}</div><div class="btns"><button class="ghost" onclick="window.open('entrainement.html#s'+S.n,'_blank')">🏋️ Entraînement de la séance</button></div>`,
+ trace:sl=>`<span class="small" style="position:absolute;top:2.4vh;left:50%;transform:translateX(-50%)">📒 Trace écrite – recopie dans ton cahier</span><div class="cahier"><p class="cdate">${todayEN()}</p><p class="clesson">Lesson ${sl.n} : ${sl.title}</p><div class="cbody">${sl.body}</div></div>${sl.fiche?`<div class="prof">Prof : coller ou compléter la fiche « ${sl.fiche} ».</div>`:''}`,
  box:sl=>`<h2>${sl.h}</h2><div class="box">${sl.html}</div>${sl.prof?`<div class="prof">Prof : ${sl.prof}</div>`:''}`,
  film:sl=>`<h2>🎬 Let's watch!</h2><div class="film"><div class="clap">🎞️</div><div class="box"><div class="ep">Épisode ${sl.ep}</div><p class="big">${sl.from} ➡️ ${sl.to}</p></div></div><div class="goal">👀 ${sl.task}</div><div class="prof">Prof : compléter le glossaire après le visionnage.</div>`,
  cards:sl=>{const set=SETS[sl.set];const cols=set.length>8?(set.length>12?7:6):4;
